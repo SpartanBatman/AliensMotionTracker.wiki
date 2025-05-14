@@ -13,3 +13,6 @@ Guide:
 * _Optional - _You can follow this guide for setting up and accessing the device via SSH: https://www.raspberrypi.com/documentation/computers/remote-access.html#passwordless-ssh-access and https://pimylifeup.com/raspberry-pi-ssh-keys/
 * Once completed you can then begin updating and upgrading PiOS with `sudo apt-get update && sudo apt-get upgrade -y`
 * Enable SPI and I2C in `sudo raspi-config` > `Interfaces` and reboot.
+* Martinr1000 instructions tell you to use the i2samp.sh script but the URL no longer works. Instead it's been replaced with .PY file that does the same: https://github.com/adafruit/Raspberry-Pi-Installer-Scripts/blob/main/i2samp.py
+* Setup a virtual python environment, install adafruit-shell.
+* I had some issues running the .PY file in the environment so modified it with `#!/home/pi/AliensMotionTracker/Aliens/bin/python` at the top of the file. Set to executable `chmod +x i2samp.py` and then ran the file with `sudo ./i2samp.py`.
