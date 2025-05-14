@@ -14,8 +14,9 @@
 * Once completed you can then begin updating and upgrading PiOS with `sudo apt-get update && sudo apt-get upgrade -y`
 * Enable SPI and I2C in `sudo raspi-config` > `Interfaces` and reboot.
 * Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
-* Run `sudo rpi-update` this corrected an issue with the fbcp commands used later.
+* Run `sudo rpi-update` and `sudo apt-get install libraspberrypi-dev raspberrypi-kernel-headers` this corrected an issue with the fbcp commands used later. ([https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated](https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated))
 * Follow Martinr1000 guide as directed.
 * Martinr1000 instructions tell you to use the i2samp.sh script but the URL no longer works. Instead it's been replaced with .PY file that does the same: https://github.com/adafruit/Raspberry-Pi-Installer-Scripts/blob/main/i2samp.py
 * Setup a virtual python environment. I did this within the AliensMotionTracker directory, install adafruit-shell.
 * I had some issues running the .PY file in the environment so modified it with `#!/home/pi/AliensMotionTracker/Aliens/bin/python` at the top of the file. Set to executable `chmod +x i2samp.py` and then ran the file with `sudo ./i2samp.py`.
+* Make sure to install pygame as well `pip3 install pygame`.
