@@ -12,6 +12,13 @@
 * Pi Imager: https://www.raspberrypi.com/software/
 * Putty: https://www.putty.org/
 
+### Libraries:
+
+* ``sudo apt install python3-dev python3-pip \
+  libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+  libsmpeg-dev libportmidi-dev libavformat-dev libswscale-dev \
+  libjpeg-dev libfreetype6-dev``
+
 ### Guide:
 
 * Format the SD Card and install the PiOS Lite with Pi Imager.
