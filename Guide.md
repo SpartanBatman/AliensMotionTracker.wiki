@@ -1,5 +1,11 @@
 ### Hardware:
 
+* Raspberry Pi Zero v1.3 (https://thepihut.com/products/raspberry-pi-zero)
+* 40mm Speaker - 4 Ohm 3w (https://thepihut.com/products/speaker-40mm-diameter-4-ohm-3-watt)
+* Adafruit I2S 3w Class D Amp max98357a (https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a)
+* Waveshare 2.4" LCD module 240x320 (https://thepihut.com/products/2-4-lcd-display-module-240x320)
+* Ultrasonic distance sensor HCSR04 (https://thepihut.com/products/ultrasonic-distance-sensor-hcsr04)
+
 ### Software:
 
 * PiOS Lite Bookworm x32: https://www.raspberrypi.com/software/operating-systems/
