@@ -1,6 +1,6 @@
 # Software
 
-* PiOS Buster (https://downloads.raspberrypi.org/raspios_oldstable_lite_armhf/images/raspios_oldstable_lite_armhf-2021-12-02/)
+* PiOS Buster (https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-09-30/)
 * Pi Imager: https://www.raspberrypi.com/software/
 * Putty: https://www.putty.org/
 
