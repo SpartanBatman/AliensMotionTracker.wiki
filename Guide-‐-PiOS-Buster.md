@@ -4,6 +4,10 @@
 * Pi Imager: https://www.raspberrypi.com/software/
 * Putty: https://www.putty.org/
 
+## Libraries:
+
+* `sudo apt install python python-pygame python-rpi.gpio python-smbus python-spidev git`
+
 # Hardware
 
 * Raspberry Pi Zero 2 W
@@ -12,9 +16,7 @@
 * Waveshare 2.4" LCD module 240x320 (https://thepihut.com/products/2-4-lcd-display-module-240x320)
 * Ultrasonic distance sensor HCSR04 (https://thepihut.com/products/ultrasonic-distance-sensor-hcsr04)
 
-### Libraries:
 
-* `sudo apt install python python-pygame python-rpi.gpio python-smbus python-spidev git`
 
 ### Guide:
 
@@ -22,7 +24,13 @@
 * Using Imager, configure the Pi with a username and password, enable SSH. Once configured, write the image to disk.
 * _Optional_ - You can follow this guide for setting up and accessing the device via SSH: https://www.raspberrypi.com/documentation/computers/remote-access.html#passwordless-ssh-access and https://pimylifeup.com/raspberry-pi-ssh-keys/
 * Once completed you can then begin updating and upgrading PiOS with `sudo apt-get update && sudo apt-get upgrade -y`
-* Enable SPI and I2C in `sudo raspi-config` > `Interfaces` and reboot.
+
+* `sudo raspi-config` 
+    Enable SPI
+    Enable I2C
+    Set to Console Autologin
+    Expand filesystem (under Advanced Options)
+
 * Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
 * Run `sudo rpi-update` and `sudo apt-get install libraspberrypi-dev raspberrypi-kernel-headers` this corrected an issue with the fbcp commands used later. ([https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated](https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated))
 * Follow Martinr1000 guide as directed.
