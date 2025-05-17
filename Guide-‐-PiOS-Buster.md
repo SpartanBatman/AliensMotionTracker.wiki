@@ -26,10 +26,10 @@
 * Once completed you can then begin updating and upgrading PiOS with `sudo apt-get update && sudo apt-get upgrade -y`
 
 * `sudo raspi-config` 
-    Enable SPI
-    Enable I2C
-    Set to Console Autologin
-    Expand filesystem (under Advanced Options)
+   >  Enable SPI
+>     Enable I2C
+>     Set to Console Autologin
+>     Expand filesystem (under Advanced Options)
 
 * Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
 * Run `sudo rpi-update` and `sudo apt-get install libraspberrypi-dev raspberrypi-kernel-headers` this corrected an issue with the fbcp commands used later. ([https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated](https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated))
