@@ -96,9 +96,22 @@ Paste in
     `card 1`
 `}`
 
-
-
 * Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker-master.
 * _Optional_ Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step. You may not have this bug but it is useful to know how to bypass.
+* Wire the device up as per the instructions in the repo, the button for the trigger to add an alien blip and enter compass calibration needs to be wired to Pin 36 (GPIO 20).
+* To do a speaker test run ``speaker-test -c2 -twav`` you should have audio.
+* I had issues with Pygame ignoring the audio so declared it environmental vars 
+
+``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
+
+### Screen setup
+
+* [Adafruit Capacitive touch screen](https://learn.adafruit.com/adafruit-2-8-pitft-capacitive-touch/easy-install-2) and follow the installer script
+
+``sudo -E env PATH=$PATH python3 adafruit-pitft.py --display=22 --rotation=270 --install-type=mirror``
+
+* I also made sure that the config had the following line instead as the capacitive touch part of the screen interefered with the compass on the i2c.
+``dtoverlay=pitft22, rotate=90, speed=32000000,fps=30``
+
 
 
