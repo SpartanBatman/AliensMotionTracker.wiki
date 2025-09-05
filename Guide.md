@@ -23,41 +23,12 @@ Run:
 
 Setup in raspi-config the following
 
+* System Options > Auto-Login: Console Autologin
+* Interface > SPI > Yes
+* Interface > I2C > Yes
+* Advanced Options > Expand Filesystem > Yes
 
-* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker-master.
-* _Optional_ Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
-* Follow Martinr1000 guide as directed.
-* Martinr1000 instructions until you to use the i2samp.sh script. The URL no longer works in his guide. 
-* Instead it's been replaced with .PY file that does the same: https://github.com/adafruit/Raspberry-Pi-Installer-Scripts/blob/main/i2samp.py
-* Set to executable `chmod +x i2samp.py` and then ran the file with `sudo ./i2samp.py`. I had to run this twice
-
-### First boot:
-
-
-
-
-### Libraries:
-
-* ``sudo apt-get install -y \
-    python3-pip \
-    python3-dev \
-    python3-numpy \
-    python3-pil \
-    python3-smbus \
-    libopenjp2-7 \
-    libatlas-base-dev \
-    libtiff5 \
-    liblcms2-2 \
-    libwebp6 \
-    tcl8.6 \
-    tk8.6 \
-    libharfbuzz0b \
-    git \
-    omxplayer \
-    libsdl1.2debian \
-    libsdl-image1.2 \
-    libsdl-ttf2.0-0 \
-    libsdl-mixer1.2 ``
+* Install the following Linux Libs
 
 ``sudo apt-get install -y \
     python3-pip \
@@ -78,4 +49,55 @@ Setup in raspi-config the following
     libsdl1.2debian \
     libsdl-image1.2 \
     libsdl-ttf2.0-0 \
-    libsdl-mixer1.2 ``
+    libsdl-mixer1.2 
+
+python3 -m pip install --upgrade pip ``
+
+* Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
+
+``sudo pip3 install \
+    smbus2 \
+    luma.core \
+    luma.oled \
+    adafruit-blinka \
+    adafruit-circuitpython-framebuf \
+    adafruit-ili9341 \
+    adafruit-circuitpython-motor \
+    adafruit-circuitpython-ads1x15 \
+    adafruit-python-shell \
+    circuitpython-qmc5883l \
+    Click \
+    pygame==1.9.4``
+
+* MartinR1000 instructions for i2samp.sh no longer work, the URL is broken. Instead adafruit provide a Pi Installer series of scripts that include i2samp.py.
+
+``curl https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
+
+* Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py`.
+
+``sudo python3 i2samp.py`` > y > n
+Repeat this twice
+
+* Edit the config
+``sudo rm /etc/asound.conf
+sudo nano /etc/asound.conf``
+
+Paste in
+
+``pcm.!default {
+    type hw
+    card 1
+    device 0
+}
+
+ctl.!default {
+    type hw
+    card 1
+}``
+
+
+
+* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker-master.
+* _Optional_ Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step. You may not have this bug but it is useful to know how to bypass.
+
+
