@@ -85,16 +85,16 @@ sudo nano /etc/asound.conf``
 
 Paste in
 
-``pcm.!default {
-    type hw
-    card 1
-    device 0
-}
+`pcm.!default {`
+    `type hw`
+    `card 1`
+    `device 0`
+`}`
 
-ctl.!default {
-    type hw
-    card 1
-}``
+`ctl.!default {`
+    `type hw`
+    `card 1`
+`}`
 
 
 
