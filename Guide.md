@@ -74,7 +74,7 @@ Setup in raspi-config the following
 
 ``curl https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
 
-* Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py`.
+* Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py``.
 
 ``sudo python3 i2samp.py`` > y > n
 Repeat this twice
