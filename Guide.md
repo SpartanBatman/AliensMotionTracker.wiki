@@ -49,9 +49,10 @@ Setup in raspi-config the following
     libsdl1.2debian \
     libsdl-image1.2 \
     libsdl-ttf2.0-0 \
-    libsdl-mixer1.2 
+    libsdl-mixer1.2``
 
-python3 -m pip install --upgrade pip ``
+* Then
+``python3 -m pip install --upgrade pip``
 
 * Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
 
