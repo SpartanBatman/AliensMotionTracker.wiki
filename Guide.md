@@ -12,12 +12,58 @@
 * Pi Imager: https://www.raspberrypi.com/software/
 * Putty: https://www.putty.org/
 
+### First boot:
+``sudo apt update && sudo apt upgrade -y \
+  sudo raspi-config``
+
+* System Options > Auto-Login: Console Autologin
+* Interface > SPI > Yes
+* Interface > I2C > Yes
+* Advanced Options > Expand Filesystem > Yes
+
 ### Libraries:
 
-* ``sudo apt install python3-dev python3-pip \
-  libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
-  libsmpeg-dev libportmidi-dev libavformat-dev libswscale-dev \
-  libjpeg-dev libfreetype6-dev``
+* ``sudo apt-get install -y \
+    python3-pip \
+    python3-dev \
+    python3-numpy \
+    python3-pil \
+    python3-smbus \
+    libopenjp2-7 \
+    libatlas-base-dev \
+    libtiff5 \
+    liblcms2-2 \
+    libwebp6 \
+    tcl8.6 \
+    tk8.6 \
+    libharfbuzz0b \
+    git \
+    omxplayer \
+    libsdl1.2debian \
+    libsdl-image1.2 \
+    libsdl-ttf2.0-0 \
+    libsdl-mixer1.2 ``
+
+``sudo apt-get install -y \
+    python3-pip \
+    python3-dev \
+    python3-numpy \
+    python3-pil \
+    python3-smbus \
+    libopenjp2-7 \
+    libatlas-base-dev \
+    libtiff5 \
+    liblcms2-2 \
+    libwebp6 \
+    tcl8.6 \
+    tk8.6 \
+    libharfbuzz0b \
+    git \
+    omxplayer \
+    libsdl1.2debian \
+    libsdl-image1.2 \
+    libsdl-ttf2.0-0 \
+    libsdl-mixer1.2 ``
 
 ### Guide:
 
