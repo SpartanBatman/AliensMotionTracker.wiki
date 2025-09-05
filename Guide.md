@@ -12,14 +12,29 @@
 * Pi Imager: https://www.raspberrypi.com/software/
 * Putty: https://www.putty.org/
 
-### First boot:
+### Guide:
+
+* Format the SD Card and install the PiOS Lite with Pi Imager. Once imaged and you have booted into the Pi.
+
+Run:
+
 ``sudo apt update && sudo apt upgrade -y \
   sudo raspi-config``
 
-* System Options > Auto-Login: Console Autologin
-* Interface > SPI > Yes
-* Interface > I2C > Yes
-* Advanced Options > Expand Filesystem > Yes
+Setup in raspi-config the following
+
+
+* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker-master.
+* _Optional_ Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
+* Follow Martinr1000 guide as directed.
+* Martinr1000 instructions until you to use the i2samp.sh script. The URL no longer works in his guide. 
+* Instead it's been replaced with .PY file that does the same: https://github.com/adafruit/Raspberry-Pi-Installer-Scripts/blob/main/i2samp.py
+* Set to executable `chmod +x i2samp.py` and then ran the file with `sudo ./i2samp.py`. I had to run this twice
+
+### First boot:
+
+
+
 
 ### Libraries:
 
@@ -64,18 +79,3 @@
     libsdl-image1.2 \
     libsdl-ttf2.0-0 \
     libsdl-mixer1.2 ``
-
-### Guide:
-
-* Format the SD Card and install the PiOS Lite with Pi Imager.
-* Using Imager, configure the Pi with a username and password, enable SSH. Once configured, write the image to disk.
-* _Optional_ - You can follow this guide for setting up and accessing the device via SSH: https://www.raspberrypi.com/documentation/computers/remote-access.html#passwordless-ssh-access and https://pimylifeup.com/raspberry-pi-ssh-keys/
-* Once completed you can then begin updating and upgrading PiOS with `sudo apt-get update && sudo apt-get upgrade -y`
-* Enable SPI and I2C in `sudo raspi-config` > `Interfaces` and reboot.
-* Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step.
-* Run `sudo rpi-update` and `sudo apt-get install libraspberrypi-dev raspberrypi-kernel-headers` this corrected an issue with the fbcp commands used later. ([https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated](https://raspberrypi.stackexchange.com/questions/36121/fatal-error-bcm-host-h-no-such-file-or-directory-compilation-terminated))
-* Follow Martinr1000 guide as directed.
-* Martinr1000 instructions tell you to use the i2samp.sh script but the URL no longer works. Instead it's been replaced with .PY file that does the same: https://github.com/adafruit/Raspberry-Pi-Installer-Scripts/blob/main/i2samp.py
-* Setup a virtual python environment. I did this within the AliensMotionTracker directory, install adafruit-shell.
-* I had some issues running the .PY file in the environment so modified it with `#!/home/pi/AliensMotionTracker/Aliens/bin/python` at the top of the file. Set to executable `chmod +x i2samp.py` and then ran the file with `sudo ./i2samp.py`.
-* Make sure to install `sudo apt install libsdl2-mixer-2.0-0 && sudo apt install libsdl2-ttf-2.0-0 && sudo apt install libsdl2-image-2.0-0 -y` and then within the virtual environment install pygame as well `pip3 install pygame`
