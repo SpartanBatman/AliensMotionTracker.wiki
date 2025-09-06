@@ -78,7 +78,7 @@ Setup in raspi-config the following
 
 * Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py``.
 
-``sudo python3 i2samp.py`` > y > n
+``sudo python3 i2samp.py`` > y > y > reboot
 Repeat this twice
 
 * Edit the config
