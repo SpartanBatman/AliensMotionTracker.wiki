@@ -55,16 +55,6 @@ Setup in raspi-config the following
 * Then
 ``python3 -m pip install --upgrade pip``
 
-* Next you'll need fbcp
-
-``git clone https://github.com/tasanakorn/rpi-fbcp
-cd rpi-fbcp
-mkdir build
-cd build
-cmake ..
-make
-sudo install fbcp /usr/local/bin/fbcp``
-
 * Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
 
 ``sudo pip3 install smbus2 
@@ -88,33 +78,15 @@ sudo install fbcp /usr/local/bin/fbcp``
 
 * Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py``.
 
-``sudo python3 i2samp.py`` > y > y > reboot
+``sudo python3 i2samp.py`` > y > n > reboot
 Repeat this twice
 
-* Edit the config
-``sudo rm /etc/asound.conf
-sudo nano /etc/asound.conf``
-
-Paste in
-
-`pcm.!default {`
-    `type hw`
-    `card 1`
-    `device 0`
-`}`
-
-`ctl.!default {`
-    `type hw`
-    `card 1`
-`}`
-
-* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker-master.
-* _Optional_ Edit `sudo nano /etc/ssh/ssh_config` and un-comment ConnectionTimeout. This fixed a bug where SSH would randomly disconnect for me. You'll need to restart the ssh service with `sudo service ssh restart` or reboot the device in the next step. You may not have this bug but it is useful to know how to bypass.
+* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker.
 * Wire the device up as per the instructions in the repo, the button for the trigger to add an alien blip and enter compass calibration needs to be wired to Pin 36 (GPIO 20).
+* For the compass I put 2 4.7ohm resistors on the SDA and SCL lines to smooth the screen rotation.
 * To do a speaker test run ``speaker-test -c2 -twav`` you should have audio.
-* I had issues with Pygame ignoring the audio so declared it environmental vars 
 
-``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
+* Note, your audio device might be on a different card number, you can use ``aplay -l`` to find out. Change AUDIODEV=hw1,0 to 0,0 or whatever your respective card number is.
 
 ### Screen setup
 
@@ -122,21 +94,29 @@ Paste in
 
 ``git clone https://github.com/adafruit/Raspberry-Pi-Installer-Scripts.git``
 
-* Change into the Raspberry-Pi-Installer-Scripts directory and run the following command. Reboot when done.
+* Change into the Raspberry-Pi-Installer-Scripts directory and run the following command.
 
 ``sudo -E env PATH=$PATH python3 adafruit-pitft.py --display=22 --rotation=270 --install-type=mirror``
 
-* I also made sure that the config had the following line instead as the capacitive touch part of the screen interefered with the compass on the i2c.
-``dtoverlay=pitft22, rotate=90, speed=32000000,fps=30``
+* I next ran ``sudo bash pitft-fbcp.sh`` and selected:
+* Y > 6 > 1 > 4 (TFT 270 degrees) > reboot
 
 * Finally I created a bash file called auto-start.sh
 
-``nano auto-start.sh``
+``#!/bin/sh
+# launcher.sh
+# navigate to home directory, then to this directory, then execute python script, then back home
+
+sleep 10
+fbcp &
+sudo SDL_AUDIODRIVER=alsa AUDIODEV=hw:0,0 SDL_VIDEODRIVER=fbcon SDL_FBDEV=/dev/fb1 python3 /home/pi/AliensMotionTracker/main.py``
 
 * Paste in ``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
 * Set the script to executable ``chmod +x auto-start.sh``
 * Create a Cron job to run the script on startup
 ``crontab -e`` and paste in the following line at the end ``@reboot /home/pi/launch_tracker.sh > /home/pi/tracker.log 2>&1``
+
+And that is it. You _should_ now have a working tracker.
 
 
 
