@@ -18,7 +18,7 @@
 
 Run:
 
-``sudo apt update && sudo apt upgrade -y && sudo raspi-config``
+``sudo apt update -y && sudo raspi-config``
 
 Setup in raspi-config the following
 
