@@ -70,6 +70,8 @@ Setup in raspi-config the following
     Click \
     pygame==1.9.4``
 
+* ``sudo reboot now``
+
 * MartinR1000 instructions for i2samp.sh no longer work, the URL is broken. Instead adafruit provide a Pi Installer series of scripts that include i2samp.py.
 
 ``curl https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
