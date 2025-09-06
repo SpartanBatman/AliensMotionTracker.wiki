@@ -101,15 +101,15 @@ Repeat this twice
 * I next ran ``sudo bash pitft-fbcp.sh`` and selected:
 * Y > 6 > 1 > 4 (TFT 270 degrees) > reboot
 
-* Finally I created a bash file called auto-start.sh
+* Finally I created a bash file called auto-start.sh. This was saved to the /home/pi directory.
 
-``#!/bin/sh
-``# launcher.sh
-``# navigate to home directory, then to this directory, then execute python script, then back home
-``
-``sleep 10
-``fbcp &
-``sudo SDL_AUDIODRIVER=alsa AUDIODEV=hw:0,0 SDL_VIDEODRIVER=fbcon SDL_FBDEV=/dev/fb1 python3 /home/pi/AliensMotionTracker/main.py``
+#!/bin/sh
+# launcher.sh
+# navigate to home directory, then to this directory, then execute python script, then back home
+
+sleep 10
+fbcp &
+sudo SDL_AUDIODRIVER=alsa AUDIODEV=hw:0,0 SDL_VIDEODRIVER=fbcon SDL_FBDEV=/dev/fb1 python3 /home/pi/AliensMotionTracker/main.py
 
 * Paste in ``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
 * Set the script to executable ``chmod +x auto-start.sh``
