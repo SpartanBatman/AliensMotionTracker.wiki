@@ -112,10 +112,21 @@ Paste in
 
 ``git clone https://github.com/adafruit/Raspberry-Pi-Installer-Scripts.git``
 
+* Change into the Raspberry-Pi-Installer-Scripts directory and run the following command. Reboot when done.
+
 ``sudo -E env PATH=$PATH python3 adafruit-pitft.py --display=22 --rotation=270 --install-type=mirror``
 
 * I also made sure that the config had the following line instead as the capacitive touch part of the screen interefered with the compass on the i2c.
 ``dtoverlay=pitft22, rotate=90, speed=32000000,fps=30``
+
+* Finally I created a bash file called auto-start.sh
+
+``nano auto-start.sh``
+
+* Paste in ``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
+* Set the script to executable ``chmod +x auto-start.sh``
+* Create a Cron job to run the script on startup
+``crontab -e`` and paste in the following line at the end ``@reboot /home/pi/launch_tracker.sh > /home/pi/tracker.log 2>&1``
 
 
 
