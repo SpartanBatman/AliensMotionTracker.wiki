@@ -74,7 +74,7 @@ Setup in raspi-config the following
 
 * MartinR1000 instructions for i2samp.sh no longer work, the URL is broken. Instead adafruit provide a Pi Installer series of scripts that include i2samp.py.
 
-``curl https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
+``git clone https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
 
 * Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py``.
 
@@ -108,7 +108,9 @@ Paste in
 
 ### Screen setup
 
-* [Adafruit Capacitive touch screen](https://learn.adafruit.com/adafruit-2-8-pitft-capacitive-touch/easy-install-2) and follow the installer script
+* [Adafruit Capacitive touch screen](https://learn.adafruit.com/adafruit-2-8-pitft-capacitive-touch/easy-install-2) and follow the installer script, adafruit-pitft.py which is in the Raspberry-Pi-Installer-Scripts directory you cloned earlier.
+
+``git clone https://github.com/adafruit/Raspberry-Pi-Installer-Scripts.git``
 
 ``sudo -E env PATH=$PATH python3 adafruit-pitft.py --display=22 --rotation=270 --install-type=mirror``
 
