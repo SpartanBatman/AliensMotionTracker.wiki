@@ -45,6 +45,7 @@ Setup in raspi-config the following
     tk8.6 
     libharfbuzz0b 
     git 
+    cmake
     omxplayer 
     libsdl1.2debian 
     libsdl-image1.2 
@@ -53,6 +54,16 @@ Setup in raspi-config the following
 
 * Then
 ``python3 -m pip install --upgrade pip``
+
+* Next you'll need fbcp
+
+``git clone https://github.com/tasanakorn/rpi-fbcp
+cd rpi-fbcp
+mkdir build
+cd build
+cmake ..
+make
+sudo install fbcp /usr/local/bin/fbcp``
 
 * Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
 
