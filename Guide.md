@@ -18,14 +18,15 @@
 
 Run:
 
-``sudo apt update && sudo apt upgrade -y &&  sudo raspi-config``
+``sudo apt update && sudo apt upgrade -y && sudo raspi-config``
 
 Setup in raspi-config the following
 
-* System Options > Auto-Login: Console Autologin
+* System Options > Boot / Auto-Login > Console Autologin 
 * Interface > SPI > Yes
 * Interface > I2C > Yes
-* Advanced Options > Expand Filesystem > Yes
+* Advanced Options > Expand Filesystem
+* Finish > Reboot > No
 
 * Install the following Linux Libs
 
