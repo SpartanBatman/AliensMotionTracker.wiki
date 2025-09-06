@@ -56,18 +56,17 @@ Setup in raspi-config the following
 
 * Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
 
-``sudo pip3 install \
-    smbus2 \
-    luma.core \
-    luma.oled \
-    adafruit-blinka \
-    adafruit-circuitpython-framebuf \
-    adafruit-ili9341 \
-    adafruit-circuitpython-motor \
-    adafruit-circuitpython-ads1x15 \
-    adafruit-python-shell \
-    circuitpython-qmc5883l \
-    Click \
+``sudo pip3 install smbus2 
+    luma.core 
+    luma.oled 
+    adafruit-blinka 
+    adafruit-circuitpython-framebuf 
+    adafruit-ili9341 
+    adafruit-circuitpython-motor 
+    adafruit-circuitpython-ads1x15 
+    adafruit-python-shell 
+    circuitpython-qmc5883l 
+    Click 
     pygame==1.9.4``
 
 * ``sudo reboot now``
