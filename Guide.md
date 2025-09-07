@@ -16,11 +16,13 @@
 
 * Format the SD Card and install the PiOS Lite with Pi Imager. Once imaged and you have booted into the Pi.
 
+## Initial system setup
+
 Run:
 
 ``sudo apt update -y && sudo raspi-config``
 
-Setup in raspi-config the following
+Configure in raspi-config the following
 
 * System Options > Boot / Auto-Login > Console Autologin 
 * Interface > SPI > Yes
@@ -55,7 +57,7 @@ Setup in raspi-config the following
 * Then
 ``python3 -m pip install --upgrade pip``
 
-* Then install the following Pip3 libs (I know you shouldn't run these as Sudo but this isn't a production device in a business, it's a movie prop).
+* Next install the following Pip3 libs (I know you shouldn't run these as Sudo but for a movie prop it will be fine).
 
 ``sudo pip3 install smbus2 
     luma.core 
@@ -72,6 +74,7 @@ Setup in raspi-config the following
 
 * ``sudo reboot now``
 
+### Audio setup
 * MartinR1000 instructions for i2samp.sh no longer work, the URL is broken. Instead adafruit provide a Pi Installer series of scripts that include i2samp.py.
 
 ``git clone https://github.com/adafruit/Raspberry-Pi-Installer-Scripts``
@@ -79,12 +82,22 @@ Setup in raspi-config the following
 * Once downloaded change into the Raspberry-Pi-Installer-Scripts directory and ``chmod +x i2samp.py``.
 
 ``sudo python3 i2samp.py`` > y > n > reboot
-Repeat this twice
-
-* Git clone my repo to your device, mine was installed to a folder named AliensMotionTracker.
-* Wire the device up as per the instructions in the repo, the button for the trigger to add an alien blip and enter compass calibration needs to be wired to Pin 36 (GPIO 20).
-* For the compass I put 2 4.7ohm resistors on the SDA and SCL lines to smooth the screen rotation.
+Repeat the i2samp.py command twice as per adafruit instructions.
 * To do a speaker test run ``speaker-test -c2 -twav`` you should have audio.
+
+### Cloning the repo
+
+* Git clone my repo to your device, it will installed to a folder named AliensMotionTracker.
+
+``git clone https://github.com/SpartanBatman/AliensMotionTracker``
+
+* Wire the device up as per the instructions in the repo, the button for the trigger to add an alien blip and enter compass calibration needs to be wired to Pin 36 (GPIO 20).
+* If you press the button multiple times quickly, the system will think you're holding it down and will enter calibration mode. Don't mash the button if you are trying to spam contacts to the screen.
+* For the compass I put 2 x 4.7ohm resistors on the SDA and SCL lines to smooth the screen rotation, otherwise it was very jittery.
+* I wired a shared (common) 5v line for the LED and 3v shared line for the compass.
+* Shared ground for the compass, power button, and contact button.
+* This is legacy setup from early testing that I never changed.
+* I also added a push button wired to common ground and to GPIO 23 (pin 16). This will be the reboot and shutdown button. Short press reboot, long press (2 secs or longer) to shutdown.
 
 * Note, your audio device might be on a different card number, you can use ``aplay -l`` to find out. Change AUDIODEV=hw1,0 to 0,0 or whatever your respective card number is.
 
@@ -106,7 +119,11 @@ Repeat this twice
 * Paste in ``SDL_AUDIODRIVER=alsa AUDIODEV=hw:1,0 python3 /home/pi/AliensMotionTracker-master/main.py``
 * Set the script to executable ``chmod +x auto-start.sh``
 * Create a Cron job to run the script on startup
-``crontab -e`` and paste in the following line at the end ``@reboot /home/pi/launch_tracker.sh > /home/pi/tracker.log 2>&1``
+``crontab -e`` and paste in the following line at the end 
+
+``@reboot /home/pi/auto-start.sh &
+@reboot /usr/bin/python3 /home/pi/shutdown.py &
+``
 
 And that is it. You _should_ now have a working tracker.
 
