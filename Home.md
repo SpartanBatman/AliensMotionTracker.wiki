@@ -1,4 +1,4 @@
-![alt=Aliens movie logo](https://upload.wikimedia.org/wikipedia/commons/c/c6/Aliens-logo.svg)
+![Aliens movie logo.](https://upload.wikimedia.org/wikipedia/commons/c/c6/Aliens-logo.svg)
 
 # M314 Colonial Marine Motion tracker
 
