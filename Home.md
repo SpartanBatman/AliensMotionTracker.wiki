@@ -1,3 +1,5 @@
+![alt](https://upload.wikimedia.org/wikipedia/commons/c/c6/Aliens-logo.svg)
+
 # M314 Colonial Marine Motion tracker
 
 ## Credits
