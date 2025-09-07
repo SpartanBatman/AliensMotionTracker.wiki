@@ -121,7 +121,9 @@ Repeat the i2samp.py command twice as per adafruit instructions.
 * Create a Cron job to run the script on startup
 ``crontab -e`` and paste in the following line at the end 
 
-``@reboot /home/pi/auto-start.sh &
+``
+@reboot /usr/bin/python3 /home/pi/AliensMotionTracker/startup/init_compass.py
+@reboot /home/pi/auto-start.sh &
 @reboot /usr/bin/python3 /home/pi/shutdown.py &
 ``
 
