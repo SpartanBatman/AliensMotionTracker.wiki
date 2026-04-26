@@ -16,6 +16,8 @@ Additional resources that influenced this project:
 
 - **3D Model Remix** by DrMorbius:  [Thingiverse – Colonial Marines Motion Tracker](https://www.thingiverse.com/thing:1733311/files)
 
+- **My Instagram** (https://www.instagram.com/twotailsworkshop) - I have images and videos of the build process here.
+
 ---
 
 ## Hardware
@@ -75,6 +77,16 @@ Key software features:
 - Short press the shutdown button to reboot, long press to power off.  
 
 ---
+
+## What I would do differently
+
+If I was going to build this again, I would:
+
+- Put the speaker in the main body and run the wires to the amp via the rubber hose that connects the screen to the body.
+- Add resistors to the magnetometer to smooth it out on the screen.
+- Put the LED in the main body, this frees some space in the screen.
+- Add a discrete USB A slot that connects to the battery pack so that it can be charged without taking the bottom off. Just plug and charge.
+- I scaled this up 40% to accommodate the bigger screen, but this was my first build so I am/was highly inexperienced. I would aim to only increase it by 20% next time as the 3D model feels a bit too small at 100%
 
 ## Acknowledgements
 
