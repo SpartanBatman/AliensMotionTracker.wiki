@@ -26,7 +26,8 @@ Additional resources that influenced this project:
 - 16GB MicroSD Card (with PiOS Buster)  
 - Adafruit 2.8" PiTFT Plus (Capacitive Touch) – ILI9341 driver  
 - GY-271 QMC5883L Magnetometer (Compass)  
-- MAX98357A I2S 3W Class D Amplifier  
+- USB Audio Adapter (e.g. Sabrent USB Audio)
+- PAM8403 Amplifier (or similar small 5V amp) 
 - 40mm 4 Ohm 3W Speaker  
 - Physical Control Buttons (wired via GPIO and GPIOzero)  
 
@@ -62,7 +63,7 @@ Key software features:
 6. **Set up auto-start scripts** to launch the tracker and initialize the compass on boot.  
 7. **Optional:** Configure a shutdown/reboot button for safe power control.  
 
-> Detailed wiring diagrams, button mapping, and setup instructions can be found in the repository README.
+> Detailed wiring diagrams, button mapping, and setup instructions can be found in the repository README. I attempted to use the Max amp as MartinR1000 used but I had problems with l2c lines, I switched to an external USB audio amp which worked first time. 
 
 ---
 
